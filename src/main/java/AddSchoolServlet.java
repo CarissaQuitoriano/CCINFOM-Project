@@ -69,6 +69,8 @@ public class AddSchoolServlet extends HttpServlet {
 
 
                     InsertData.executeUpdate();
+                    InsertData.close();
+                    conn.close();
 
                 }
 

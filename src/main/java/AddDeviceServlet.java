@@ -50,10 +50,7 @@ public class AddDeviceServlet extends HttpServlet {
 
                     int ram_cap = Integer.parseInt(request.getParameter("ram_cap"));
                     int storage = Integer.parseInt(request.getParameter("storage"));
-                    int school_id = Integer.parseInt(
-                            request.getParameter("school_id"));
-
-
+                    int school_id = Integer.parseInt(request.getParameter("school_id"));
 
                     String processor = request.getParameter("processor");
                     String os = request.getParameter("os");
