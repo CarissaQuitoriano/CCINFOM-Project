@@ -11,6 +11,7 @@
  <table border="1">
 
         <tr>
+            <th> Device ID </th>
             <th> Serial Number</th>
             <th> Type of Device </th>
             <th> Brand </th>
@@ -32,6 +33,7 @@
         %>
 
         <tr>
+            <td><%= device.get("device_id") %></td>
             <td><%= device.get("serial_number") %></td>
             <td><%= device.get("type_device") %></td>
             <td><%= device.get("brand") %></td>
