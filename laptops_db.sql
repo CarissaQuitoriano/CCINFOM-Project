@@ -65,13 +65,13 @@ DROP TABLE IF EXISTS `maintain_records`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `maintain_records` (
-  `maintenance_id` int NOT NULL,
+  `maintenance_id` int NOT NULL AUTO_INCREMENT,
   `device_id` int NOT NULL,
   `date_checked` date NOT NULL,
   `problem_des` varchar(255) NOT NULL,
   `issue_category` varchar(100) NOT NULL,
   `status` varchar(45) NOT NULL,
-  `date_resolved` date NOT NULL,
+  `date_resolved` date DEFAULT NULL,
   `tech_service_provider` varchar(100) NOT NULL,
   `remarks` varchar(100) NOT NULL,
   PRIMARY KEY (`maintenance_id`),
@@ -103,8 +103,9 @@ CREATE TABLE `reqs_records` (
   `device_id` int NOT NULL,
   `required_ram_cap` int NOT NULL,
   `required_storage` int NOT NULL,
+  `required_processor` varchar(60) NOT NULL,
   `required_os` varchar(60) NOT NULL,
-  `assesment_result` enum('Pass','Fail') NOT NULL,
+  `assessment_result` enum('Pass','Fail') NOT NULL,
   PRIMARY KEY (`assess_id`),
   KEY `device_id_idx` (`device_id`),
   CONSTRAINT `device_id` FOREIGN KEY (`device_id`) REFERENCES `device_records` (`device_id`)
