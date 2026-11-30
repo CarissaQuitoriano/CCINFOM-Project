@@ -74,8 +74,8 @@ public class DeviceReportServlet extends HttpServlet {
 
                         row.put("school_id", rs.getInt("school_id"));
                         row.put("school_name", rs.getString("school_name"));
-                        row.put("total_devices_received",
-                                rs.getInt("total_devices_received"));
+                        row.put("total_devices_received_by_school",
+                                rs.getInt("total_devices_received_by_school"));
                         row.put("device_id", rs.getInt("device_id"));
                         row.put("serial_number", rs.getString("serial_number"));
                         row.put("type_device", rs.getString("type_device"));
