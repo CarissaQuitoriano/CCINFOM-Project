@@ -98,7 +98,7 @@ DROP TABLE IF EXISTS `reqs_records`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `reqs_records` (
   `assess_id` int NOT NULL AUTO_INCREMENT,
-  `prevAssess_date` date NOT NULL,
+  `prevAssess_date` date DEFAULT NULL,
   `newAssess_date` date NOT NULL,
   `device_id` int NOT NULL,
   `required_ram_cap` int NOT NULL,
