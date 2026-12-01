@@ -1,9 +1,0 @@
-Main.class
-ViewDevicesServlet.class
-AddSchoolServlet.class
-ViewSchoolsServlet.class
-DeleteSchoolServlet.class
-EditDeviceServlet.class
-DeleteDeviceServlet.class
-EditSchoolServlet.class
-AddDeviceServlet.class
