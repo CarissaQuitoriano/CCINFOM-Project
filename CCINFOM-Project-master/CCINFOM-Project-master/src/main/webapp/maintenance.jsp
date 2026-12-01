@@ -24,8 +24,50 @@
     </button>
 </div>
 <% if (!connected) { %>
-    <div class="alert alert-warning" role="status">Design preview: the backend for this page is not connected yet, so no database records are shown.</div>
+    <div class="alert alert-warning" role="status">The maintenance records could not be loaded. Please open this page through the Maintenance menu.</div>
 <% } %>
+
+<form action="maintenance" method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-sm-6 col-lg-2">
+            <label for="filter-device" class="form-label">Device ID</label>
+            <input type="number" min="1" class="form-control" id="filter-device" name="device_id"
+                   value="<%= esc(request.getAttribute("device_id")) %>">
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label for="filter-school" class="form-label">School ID</label>
+            <input type="number" min="1" class="form-control" id="filter-school" name="school_id"
+                   value="<%= esc(request.getAttribute("school_id")) %>">
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label for="filter-status" class="form-label">Status</label>
+            <select class="form-select" id="filter-status" name="status">
+                <option value="">All statuses</option>
+                <% for (String option : new String[]{"Pending", "In Progress", "Resolved", "Unrepairable"}) { %>
+                    <option value="<%= option %>" <%= option.equals(request.getAttribute("status")) ? "selected" : "" %>><%= option %></option>
+                <% } %>
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label for="filter-category" class="form-label">Category</label>
+            <select class="form-select" id="filter-category" name="issue_category">
+                <option value="">All categories</option>
+                <% for (String option : new String[]{"Hardware", "Software", "Battery", "Display", "Network", "Physical Damage", "Other"}) { %>
+                    <option value="<%= option %>" <%= option.equals(request.getAttribute("issue_category")) ? "selected" : "" %>><%= option %></option>
+                <% } %>
+            </select>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+            <label for="filter-date" class="form-label">Date checked</label>
+            <input type="date" class="form-control" id="filter-date" name="date_checked"
+                   value="<%= esc(request.getAttribute("date_checked")) %>">
+        </div>
+        <div class="col-sm-6 col-lg-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
+            <a href="maintenance" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </div>
+</form>
 
 <div class="card shadow-sm">
     <div class="card-header bg-body d-flex flex-wrap justify-content-between align-items-center gap-2">
